@@ -1,21 +1,33 @@
-# DELITRACK
+# DELITRACK — نظام تتبع الدليفري
 
-## Deploy the backend to Railway
+## 1) الخادم (Railway)
+1. ارفع مجلد `server` (أو اجعل Root Directory = `server`).
+2. أضف متغيرات البيئة في Railway:
+   - `JWT_SECRET` = نص طويل عشوائي
+   - `ADMIN_USER` و `ADMIN_PASS` = حساب المالك (يُنشأ تلقائياً أول مرة)
+   - `DB_PATH` = `/data/delitrack.db`  ← وأضف **Volume** على المسار `/data` حتى لا تضيع البيانات
+   - اختياري: `SHIFT_START=13` , `SHIFT_END=1` , `TZ_NAME=Asia/Baghdad`
+3. أمر التشغيل: `npm start`
 
-The backend is in the repository root so Railpack can detect the Node.js
-application. Railway can use the default build and the `npm start` start
-command declared in `package.json`.
+## 2) التطبيق (APK)
+- عنوان الخادم في `app/src/config.js` (مثبّت داخل التطبيق).
+- من GitHub: Actions ← Build DELITRACK APK ← Run workflow، ثم نزّل `DELITRACK-apk`.
+- لرفع إصدار جديد: غيّر `version` في `app/package.json` (مثلاً 1.0.1).
+- يدوياً: `cd app && npm i && npm run build && npx cap add android && node scripts/patch-android.mjs && npx cap sync android`
 
-Set these variables in the Railway service before deploying:
+## ملاحظات مهمة
+- ملف التوقيع `app/keystore/delitrack.jks` ثابت (كلمة السر `delitrack123`): يجب أن يبقى نفسه دائماً حتى تتثبّت التحديثات فوق النسخة القديمة. لا تجعل المستودع عاماً.
+- كل سائق يُضاف مع صورة (اختياري) من لوحة المالك، ويمكن تغييرها لاحقاً.
+- إذا انقطع الإنترنت يخزّن التطبيق النقاط ويرسلها عند عودته.
+- بعض الهواتف (شاومي وغيرها) توقف التطبيقات في الخلفية: فعّل «التشغيل التلقائي» وأوقف توفير البطارية للتطبيق.
 
-- `JWT_SECRET`: a random secret of at least 32 characters.
-- `ADMIN_USER` and `ADMIN_PASS`: the initial administrator credentials.
-- `DB_PATH`: the database file path (for example, `/data/delitrack.db`).
+## الأدوار
+- **المدير (admin):** كل الصلاحيات: السائقون، المشرفون، ساعات الدوام.
+- **المشرف (supervisor):** يرى الخريطة والمسارات والمسافة وينبّه السائق، ولا يعدّل الحسابات.
+- **السائق:** يبدأ وينهي الدوام ويرى خريطته ومسافته اليوم، وتصله تنبيهات المشرف.
+- المشرف يُضاف من: الإعدادات ← المشرفون.
+- التنبيه يصل فوراً إن كان التطبيق متصلاً، أو خلال 30 ثانية كحد أقصى.
 
-For persistent data, attach a Railway volume at `/data` and set
-`DB_PATH=/data/delitrack.db`. Optional shift settings are `SHIFT_START`,
-`SHIFT_END`, and `TZ_NAME`.
-
-The service responds to `GET /` with a JSON health response. The Android app
-source and build assets are in `delitrack.zip`; they are not needed to build or
-run the backend.
+## 3) الاستخدام
+- المالك يدخل بحساب الأدمن: يضيف السائقين (اسم مستخدم + كلمة مرور) ويرى الخريطة والتنبيهات.
+- السائق يدخل بحسابه ويضغط «بدء الدوام» (داخل ساعات الدوام التي يحددها المالك من تبويب الإعدادات)، وينتهي الدوام تلقائياً بعد 1 فجراً.

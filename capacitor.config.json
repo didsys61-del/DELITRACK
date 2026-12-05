@@ -1,0 +1,6 @@
+{
+  "appId": "com.veneto.delitrack",
+  "appName": "DELITRACK",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
