@@ -5,6 +5,8 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const Database = require('better-sqlite3');
+const fs = require('fs');
+const path = require('path');
 const { Server } = require('socket.io');
 
 const PORT = process.env.PORT || 3000;
@@ -22,7 +24,9 @@ if (!ADMIN_USER || !ADMIN_PASS) {
   throw new Error('ADMIN_USER and ADMIN_PASS must be set');
 }
 
-const db = new Database(process.env.DB_PATH || 'delitrack.db');
+const DB_FILE = process.env.DB_PATH || 'delitrack.db';
+fs.mkdirSync(path.dirname(path.resolve(DB_FILE)), { recursive: true });
+const db = new Database(DB_FILE);
 db.pragma('journal_mode = WAL');
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(
