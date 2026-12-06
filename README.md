@@ -1,13 +1,13 @@
 # DELITRACK — نظام تتبع الدليفري
 
 ## 1) الخادم (Railway)
-1. ارفع مجلد `server` (أو اجعل Root Directory = `server`).
+1. اربط مستودع المشروع في Railway واجعل Root Directory هو جذر المستودع. سيخدم النطاق نفسه الواجهة وواجهة API.
 2. أضف متغيرات البيئة في Railway:
-   - `JWT_SECRET` = نص طويل عشوائي
-   - `ADMIN_USER` و `ADMIN_PASS` = حساب المالك (يُنشأ تلقائياً أول مرة)
-   - `DB_PATH` = `/data/delitrack.db`  ← وأضف **Volume** على المسار `/data` حتى لا تضيع البيانات
+   - `JWT_SECRET` = قيمة عشوائية سرية بطول 32 محرفاً على الأقل
+   - `ADMIN_USER` و `ADMIN_PASS` = بيانات حساب المالك الأول (كلمة المرور 8 محارف على الأقل)
+   - `DB_PATH` = `/data/delitrack.db`، وأضف **Volume** على المسار `/data` حتى لا تضيع البيانات
    - اختياري: `SHIFT_START=13` , `SHIFT_END=1` , `TZ_NAME=Asia/Baghdad`
-3. أمر التشغيل: `npm start`
+3. يتولى `railway.json` البناء عبر `npm run build` والتشغيل عبر `npm start` وفحص الصحة. لا يبدأ الخادم دون إعداد `JWT_SECRET` و`ADMIN_PASS`.
 
 ## 2) التطبيق (APK)
 - عنوان الخادم في `config.js` (مثبّت داخل التطبيق).

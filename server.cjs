@@ -8,9 +8,12 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const Database = require('better-sqlite3');
 const { Server } = require('socket.io');
+const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const SECRET = process.env.JWT_SECRET || 'change-this-secret';
+const SECRET = process.env.JWT_SECRET;
+if (!SECRET || SECRET.length < 32) throw new Error('JWT_SECRET must be set to at least 32 characters');
+if (!process.env.ADMIN_PASS || process.env.ADMIN_PASS.length < 8) throw new Error('ADMIN_PASS must be set to at least 8 characters');
 const TZ = process.env.TZ_NAME || 'Asia/Baghdad';
 const SHIFT_START = +(process.env.SHIFT_START || 13);
 const SHIFT_END = +(process.env.SHIFT_END || 1);
@@ -45,7 +48,7 @@ const shiftStart = () => getSetting('shift_start', SHIFT_START);
 const shiftEnd = () => getSetting('shift_end', SHIFT_END);
 
 if (!db.prepare("SELECT 1 FROM users WHERE role='admin'").get()) {
-  const u = process.env.ADMIN_USER || 'admin', p = process.env.ADMIN_PASS || 'admin123';
+  const u = process.env.ADMIN_USER || 'admin', p = process.env.ADMIN_PASS;
   db.prepare('INSERT INTO users(username,password_hash,role,name,created_at) VALUES(?,?,?,?,?)')
     .run(u, bcrypt.hashSync(p, 10), 'admin', 'المدير', Date.now());
   console.log(`Admin created: ${u} (set ADMIN_USER / ADMIN_PASS env vars!)`);
@@ -88,6 +91,7 @@ function distanceKm(uid, since) {
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'dist')));
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
@@ -120,7 +124,7 @@ io.on('connection', (s) => {
   s.join(u.role === 'driver' ? 'u:' + u.id : 'admins');
 });
 
-app.get('/', (_, res) => res.json({ app: 'DELITRACK', ok: true }));
+app.get('/api/health', (_, res) => res.json({ app: 'DELITRACK', ok: true }));
 
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body || {};
@@ -277,6 +281,9 @@ app.post('/api/drivers/:id/end-shift', auth, adminOnly, (req, res) => {
   io.to('admins').emit('shift', { user_id: +req.params.id, on_shift: false });
   res.json({ ok: true });
 });
+
+app.use('/api', (_, res) => res.status(404).json({ error: 'not_found' }));
+app.get(/.*/, (_, res) => res.sendFile(path.join(__dirname, 'dist', 'index.html')));
 
 // ---- housekeeping
 setInterval(() => {
