@@ -19,7 +19,9 @@ const SHIFT_START = +(process.env.SHIFT_START || 13);
 const SHIFT_END = +(process.env.SHIFT_END || 1);
 const LATE_MIN = 15; // minutes after shift opens before a driver is flagged "late"
 
-const db = new Database(process.env.DB_PATH || 'delitrack.db');
+const DB_PATH = process.env.DB_PATH || 'delitrack.db';
+require('fs').mkdirSync(path.dirname(path.resolve(DB_PATH)), { recursive: true });
+const db = new Database(DB_PATH);
 db.pragma('journal_mode = WAL');
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(
