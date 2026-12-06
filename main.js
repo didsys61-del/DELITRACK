@@ -67,6 +67,20 @@ const toast = (m) => { const e = $('#toast'); e.textContent = m; e.style.display
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const p2 = (n) => String(n).padStart(2, '0');
 const avatar = (d, cls = '') => `<div class="av ${cls}" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : esc((d.name || '?')[0])}</div>`;
+const ICON_PATHS = {
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  home: '<path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  settings: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/>',
+  locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M23 11v2"/>',
+  route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h5.5a3.5 3.5 0 0 0 0-7H9.5a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2Z"/>',
+};
+const icon = (name, size = 20) => `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
 const fmtT = (ts) => new Date(ts).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
 const km1 = (n) => (n || 0).toFixed(1);
 const durationLabel = (seconds) => {
@@ -129,8 +143,8 @@ function glide(m, to, ms = 900) { // smooth marker movement
   };
   m._raf = requestAnimationFrame(step);
 }
-const riderIcon = (d, color) => L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23],
-  html: `<div class="mk" style="border-color:${color}"><div class="mkimg" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : esc((d.name || '?')[0])}</div></div>` });
+const riderIcon = (d, color, active = false) => L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23],
+  html: `<div class="mk${active ? ' mk-active' : ''}" style="--mk-color:${color};border-color:${color}"><div class="mkimg" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : esc((d.name || '?')[0])}</div></div>` });
 
 /* ---------- API ---------- */
 let token = localStorage.getItem('token');
@@ -201,8 +215,8 @@ function showLogin() {
 }
 
 /* ======================= DRIVER ======================= */
-let me = null, tracking = false, watcherId = null, lastFix = null, lastFixAt = 0, hb = null, gpsBlocked = false, tick = null;
-let dSocket = null, dMapEl = null, dMap = null, dMarker = null, dLine = null, routeLoaded = false, kmToday = 0, lastPt = null;
+let me = null, tracking = false, watcherId = null, lastFix = null, lastFixAt = 0, hb = null, gpsBlocked = false, tick = null, deviceBattery = null;
+let dSocket = null, dMapEl = null, dMap = null, dMarker = null, dLine = null, dRoutePins = null, routeLoaded = false, kmToday = 0, lastPt = null;
 let routeSummary = { periods: [], movingSeconds: 0, stoppedSeconds: 0, stops: 0 }, routeLoadedAt = 0;
 const shownAlerts = new Set();
 
@@ -235,18 +249,40 @@ function ensureDriverMap() {
   dMap = L.map(dMapEl, { zoomControl: false }).setView(BAGHDAD, 13);
   L.tileLayer(TILES, { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(dMap);
   dLine = L.polyline([], { color: '#d9b872', weight: 5 }).addTo(dMap);
+  dRoutePins = L.layerGroup().addTo(dMap);
+}
+function updateDriverRoutePins(points) {
+  if (!dRoutePins) return;
+  dRoutePins.clearLayers();
+  if (!points.length) return;
+  const first = points[0], last = points[points.length - 1];
+  L.circleMarker([first.lat, first.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#43845f', fillOpacity: 1 })
+    .addTo(dRoutePins).bindTooltip(t('shiftStarted'));
+  if (points.length > 1) {
+    L.circleMarker([last.lat, last.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#c0504d', fillOpacity: 1 })
+      .addTo(dRoutePins).bindTooltip(t('currentLocation'));
+  }
+}
+async function refreshDeviceBattery() {
+  try {
+    const info = await Device.getBatteryInfo();
+    if (info.batteryLevel != null) deviceBattery = Math.round(info.batteryLevel * 100);
+    const batteryEl = $('#battery');
+    if (batteryEl) batteryEl.textContent = deviceBattery == null ? '—' : `${deviceBattery}%`;
+  } catch {}
 }
 function resetDriverRoute() {
   routeLoaded = false; kmToday = 0; lastPt = null;
   routeLoadedAt = 0; routeSummary = { periods: [], movingSeconds: 0, stoppedSeconds: 0, stops: 0 };
   if (dLine) dLine.setLatLngs([]);
+  if (dRoutePins) dRoutePins.clearLayers();
   if (dMarker && dMap) { dMap.removeLayer(dMarker); dMarker = null; }
 }
 async function loadRoute(force = false) {
   if (routeLoaded && !force) return; routeLoaded = true;
   try {
     const r = await api('/api/me/trail');
-    ensureDriverMap(); dLine.setLatLngs(r.points.map((p) => [p.lat, p.lng])); kmToday = r.km;
+    ensureDriverMap(); dLine.setLatLngs(r.points.map((p) => [p.lat, p.lng])); updateDriverRoutePins(r.points); kmToday = r.km;
     routeSummary = summarizeRoute(r.points); routeLoadedAt = Date.now();
     lastPt = r.points.length ? r.points[r.points.length - 1] : null; updKm();
   } catch { routeLoaded = false; }
@@ -264,7 +300,8 @@ function driverMove(p) {
   const ll = [p.lat, p.lng];
   if (lastPt) { const d = hav(lastPt, p); if (d >= 0.01 && d < 5) { kmToday += d; dLine.addLatLng(ll); lastPt = { lat: p.lat, lng: p.lng }; } }
   else { lastPt = { lat: p.lat, lng: p.lng }; dLine.addLatLng(ll); }
-  if (!dMarker) { dMarker = L.marker(ll, { icon: riderIcon(me.user, '#3f8f5f') }).addTo(dMap); dMap.setView(ll, 16); }
+  updateDriverRoutePins(dLine.getLatLngs().map(([lat, lng]) => ({ lat, lng })));
+  if (!dMarker) { dMarker = L.marker(ll, { icon: riderIcon(me.user, '#3f8f5f', true) }).addTo(dMap); dMap.setView(ll, 16); }
   else { glide(dMarker, ll); dMap.panTo(ll, { animate: true }); }
   updKm();
 }
@@ -305,7 +342,11 @@ const setQ = (q) => localStorage.setItem('locq', JSON.stringify(q.slice(-300)));
 async function sendLoc() {
   if (!lastFix) return;
   let battery = null;
-  try { const b = await Device.getBatteryInfo(); if (b.batteryLevel != null) battery = Math.round(b.batteryLevel * 100); } catch {}
+  try {
+    const b = await Device.getBatteryInfo();
+    if (b.batteryLevel != null) battery = deviceBattery = Math.round(b.batteryLevel * 100);
+    const batteryEl = $('#battery'); if (batteryEl) batteryEl.textContent = battery == null ? '—' : `${battery}%`;
+  } catch {}
   try {
     const r = await api('/api/location', { method: 'POST', body: { ...lastFix, battery, gps_ok: Date.now() - lastFixAt < 300000 } });
     (r.alerts || []).forEach(showAlert);
@@ -345,15 +386,15 @@ function paintDriver() {
       ${me.alerts?.length ? `<div class="driver-alert"><span>🔔 ${esc(me.alerts[0].message)}</span><button class="ib" id="bAck">${t('acknowledge')}</button></div>` : ''}
       <div class="gps-status"><span class="dot" style="background:${noSignal || gpsBlocked ? 'var(--red)' : 'var(--green)'}"></span>
         ${gpsBlocked || noSignal ? t('noGps') : lastFix && Date.now() - lastFixAt < 300000 ? t('gpsGood') : t('gpsWaiting')}</div>
-      <div class="tracking-status">📍 ${tracking ? t('tracking') : t('gpsWaiting')}</div>`
+      <div class="tracking-status">${icon('pin', 17)} ${tracking ? t('tracking') : t('gpsWaiting')}<span class="battery-status">${icon('battery', 17)}<b id="battery">${deviceBattery == null ? '—' : `${deviceBattery}%`}</b></span></div>`
     : `<div class="center driver-off">${avatar(me.user, 'lg')}<h2>${t('offShift')}</h2>
       <button class="big" id="bStart" ${me.window.open ? '' : 'disabled'}>${t('start')}</button>
       ${me.window.open ? '' : `<div class="muted">${t('outside')}</div>`}
       <button class="ib" id="bReport">${t('dailyReport')}</button></div>`}
     </div>
     ${on ? `<div class="driver-map-card"><div id="dmapHost"></div>
-      <div class="map-actions"><button class="ib" id="bCenter" aria-label="${t('center')}">◎</button>
-        <button class="ib" id="bZoomIn">＋</button><button class="ib" id="bZoomOut">−</button></div></div>
+      <div class="map-actions"><button class="ib" id="bCenter" aria-label="${t('center')}">${icon('locate')}</button>
+        <button class="ib" id="bZoomIn" aria-label="Zoom in">${icon('plus')}</button><button class="ib" id="bZoomOut" aria-label="Zoom out">${icon('minus')}</button></div></div>
       <div class="driver-actions"><button class="btn" id="bReport">${t('dailyReport')}</button><button class="btn out" id="bEnd">${t('end')}</button></div>
       <div class="muted driver-tip">${t('tip')}</div>` : ''}</main><div id="modal"></div>
   ${on && gpsBlocked ? `<div class="block"><div style="font-size:48px">📍</div><h2>${t('gpsTitle')}</h2><div>${t('gpsMsg')}</div>
@@ -370,6 +411,7 @@ function paintDriver() {
   if ($('#bSet')) $('#bSet').onclick = () => (Capacitor.isNativePlatform() ? BackgroundGeolocation.openSettings() : location.reload());
   const host = $('#dmapHost');
   if (host) { ensureDriverMap(); host.appendChild(dMapEl); setTimeout(() => dMap.invalidateSize(), 60); }
+  if (on) refreshDeviceBattery();
   clearInterval(tick);
   if (on) {
     const upd = () => { const s = Math.max(0, Math.floor((Date.now() - me.shift.started_at) / 1000)); const e = $('#el');
@@ -394,12 +436,44 @@ const SLABEL = { online: 's_online', stopped: 's_stopped', bat: 's_bat', gps: 's
 let map, layer, trailLayer, markers = {}, drivers = [], skew = 0, socket = null, followId = null, selId = null, fitted = false, timers = [];
 const routeMetrics = new Map();
 const routeMetricTimes = new Map();
+function drawAdminRoute(points, id) {
+  if (!trailLayer || selId !== id) return;
+  trailLayer.clearLayers();
+  for (let i = 1; i < points.length; i++) {
+    const previous = points[i - 1], current = points[i], seconds = (current.ts - previous.ts) / 1000;
+    if (seconds <= 0 || seconds > 300) continue;
+    const distance = hav(previous, current);
+    const moving = distance >= 0.01 && distance / (seconds / 3600) <= 150;
+    L.polyline([[previous.lat, previous.lng], [current.lat, current.lng]], moving
+      ? { color: '#c6a657', weight: 5, opacity: 0.95 }
+      : { color: '#829087', weight: 4, opacity: 0.8, dashArray: '5 7' }).addTo(trailLayer);
+  }
+  const metrics = summarizeRoute(points);
+  metrics.periods.filter((period) => period.kind === 'stop' && period.seconds >= 60).forEach((period) => {
+    L.circleMarker([period.startLocation.lat, period.startLocation.lng], { radius: 5, color: '#fff', weight: 2, fillColor: '#c6a657', fillOpacity: 1 })
+      .addTo(trailLayer).bindTooltip(t('s_stopped'));
+  });
+  if (points.length) {
+    const first = points[0], last = points[points.length - 1];
+    L.circleMarker([first.lat, first.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#43845f', fillOpacity: 1 })
+      .addTo(trailLayer).bindTooltip(t('shiftStarted'));
+    if (points.length > 1) {
+      L.circleMarker([last.lat, last.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#c0504d', fillOpacity: 1 })
+        .addTo(trailLayer).bindTooltip(t('currentLocation'));
+    }
+  }
+}
 function refreshRouteMetrics(id) {
-  if (Date.now() - (routeMetricTimes.get(id) || 0) < 60000) return;
+  if (Date.now() - (routeMetricTimes.get(id) || 0) < 60000) {
+    if (routeMetrics.has(id)) drawAdminRoute(routeMetrics.get(id).points, id);
+    return;
+  }
   routeMetricTimes.set(id, Date.now());
   api(`/api/drivers/${id}/trail`)
     .then((route) => {
-      routeMetrics.set(id, { ...summarizeRoute(route.points), km: route.km });
+      routeMetrics.set(id, { ...summarizeRoute(route.points), km: route.km, points: route.points });
+      routeMetricTimes.set(id, Date.now());
+      drawAdminRoute(route.points, id);
       if (selId === id) paintAdmin();
     })
     .catch(() => { routeMetricTimes.delete(id); if (selId === id) toast(t('err')); });
@@ -431,11 +505,13 @@ function startAdmin() {
     <section id="s-home">
       <div class="card hero" id="hero" style="margin-bottom:10px"></div>
       <div class="stats" id="stats"></div>
-      <div class="card" id="alerts"></div>
       <div class="strip" id="strip"></div>
-      <div id="map"></div>
-      <div class="row map-controls" style="margin:0 16px 8px"><button class="ib" id="bFit">${t('fit')}</button><button class="ib" id="bCenter">${t('center')}</button></div>
+      <div class="map-frame"><div id="map"></div>
+        <div class="map-controls"><button class="ib" id="bFit">${icon('users')}<span>${t('fit')}</span></button>
+          <button class="ib" id="bCenter" aria-label="${t('center')}">${icon('locate')}</button></div>
+      </div>
       <div class="card" id="mini" hidden></div>
+      <div class="card" id="alerts"></div>
     </section>
     <section id="s-drivers" hidden>
       ${adm ? `<div class="row" style="margin:12px 16px"><button class="btn sm" id="bAdd">+ ${t('add')}</button></div>` : ''}
@@ -451,7 +527,7 @@ function startAdmin() {
         <div id="sups" style="margin-top:8px"></div></div>
     </section>` : ''}
   </main>
-  <nav><button id="nHome" class="on">${t('home')}</button><button id="nDrv">${t('drivers')}</button>${adm ? `<button id="nSet">${t('settings')}</button>` : ''}</nav><div id="modal"></div>`;
+  <nav><button id="nHome" class="on">${icon('home')}<span>${t('home')}</span></button><button id="nDrv">${icon('users')}<span>${t('drivers')}</span></button>${adm ? `<button id="nSet">${icon('settings')}<span>${t('settings')}</span></button>` : ''}</nav><div id="modal"></div>`;
   bindHeader(() => { destroyAdmin(); startAdmin(); });
   $('#nHome').onclick = () => setTab('home'); $('#nDrv').onclick = () => setTab('drivers');
   if (adm) {
@@ -502,6 +578,7 @@ async function refreshDrivers() {
 function focusDriver(id, follow = true) {
   const d = drivers.find((x) => x.id === id); if (!d) return;
   selId = id;
+  if (trailLayer) trailLayer.clearLayers();
   refreshRouteMetrics(id);
   if (d.lat == null || !d.on_shift) { paintAdmin(); toast(t('noLoc')); return; }
   setTab('home'); followId = follow ? id : null;
@@ -539,8 +616,8 @@ function paintAdmin() {
     if (!d.on_shift || d.lat == null) return;
     seen.add(d.id);
     const ll = [d.lat, d.lng];
-    if (markers[d.id]) { markers[d.id].setIcon(riderIcon(d, COLOR[s])); const cur = markers[d.id].getLatLng(); if (cur.lat !== ll[0] || cur.lng !== ll[1]) glide(markers[d.id], ll); }
-    else markers[d.id] = L.marker(ll, { icon: riderIcon(d, COLOR[s]) }).addTo(layer).bindTooltip(esc(d.name), { direction: 'top', offset: [0, -24] }).on('click', () => focusDriver(d.id, false));
+    if (markers[d.id]) { markers[d.id].setIcon(riderIcon(d, COLOR[s], s === 'online')); const cur = markers[d.id].getLatLng(); if (cur.lat !== ll[0] || cur.lng !== ll[1]) glide(markers[d.id], ll); }
+    else markers[d.id] = L.marker(ll, { icon: riderIcon(d, COLOR[s], s === 'online') }).addTo(layer).bindTooltip(esc(d.name), { direction: 'top', offset: [0, -24] }).on('click', () => focusDriver(d.id, false));
     markers[d.id]._follow = followId === d.id;
   });
   Object.keys(markers).forEach((id) => { if (!seen.has(+id)) { layer.removeLayer(markers[id]); delete markers[id]; } });
@@ -562,7 +639,7 @@ function paintAdmin() {
       </div>
       <div class="row" style="flex-wrap:wrap">
         <button class="btn sm" style="flex:1" id="mFollow">${followId === sd.id ? t('unfollow') : t('follow')}</button>
-        <button class="btn sm" style="flex:1" id="mAlert">🔔 ${t('alertBtn')}</button>
+        <button class="btn sm" style="flex:1" id="mAlert">${icon('bell', 17)} ${t('alertBtn')}</button>
         <button class="ib" id="mTrail">${t('trail')}</button>
         ${sd.phone ? `<a class="ib call-link" href="tel:${esc(sd.phone)}">${t('call')}</a>` : ''}
         <button class="ib" id="mMore">⋯</button></div>`;
