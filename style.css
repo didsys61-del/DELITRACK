@@ -1,5 +1,7 @@
-:root{--bg:#f4f5f3;--card:#fff;--ink:#1f2a25;--muted:#7b867f;--line:#e5e8e4;--gold:#d9b872;--green:#3f8f5f;--amber:#d9a441;--red:#c0504d;--gray:#9aa39d}
-[data-theme=dark]{--bg:#121714;--card:#1b231e;--ink:#eef2ee;--muted:#93a097;--line:#2a352e}
+:root{--bg:#f4f3ec;--card:#fffefa;--ink:#14231c;--muted:#778078;--line:#e7e5d9;--gold:#c6a657;--green:#43845f;--amber:#d9a441;--red:#c0504d;--gray:#9aa39d}
+[data-theme=dark]{--bg:#101c16;--card:#172720;--ink:#f3f2e9;--muted:#a8b2a9;--line:#2b3a31}
+[data-role=driver]{--bg:#101c16;--card:#172720;--ink:#f3f2e9;--muted:#a8b2a9;--line:#2b3a31}
+[data-role=report],[data-role=driver-report]{--bg:#f4f3ec;--card:#fffefa;--ink:#14231c;--muted:#778078;--line:#e7e5d9}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input{font:inherit;color:inherit}
@@ -58,3 +60,77 @@ select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);b
 .sc.on{border-color:var(--gold);box-shadow:0 0 0 2px #d9b87244}
 .sc .av{width:30px;height:30px;border-radius:50%;font-size:13px}
 #dmap{height:38vh;border-radius:14px;overflow:hidden;position:relative;z-index:0}
+.hdr{min-height:64px;box-shadow:0 4px 18px #1727200b}
+.profile-button{display:flex;align-items:center;gap:7px;max-width:145px;border:0;background:transparent;color:var(--ink);font-weight:700;padding:3px;cursor:pointer}
+.profile-button .av{width:34px;height:34px;border-radius:50%;font-size:14px}
+.profile-button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bell{position:relative;font-size:18px;padding:8px 10px}
+.bell i{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-style:normal;display:grid;place-items:center}
+.driver-main{max-width:720px;margin:12px auto;padding:0 14px 28px}
+.driver-panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px 16px 16px;box-shadow:0 14px 40px #0002}
+.driver-profile{display:flex;align-items:center;gap:12px}
+.driver-profile .av{width:52px;height:52px;border-radius:18px;font-size:19px}
+.shift-hours{font-size:12px;color:var(--muted);white-space:nowrap}
+.shift-clock{text-align:center;color:var(--muted);margin:18px 0 0}
+.driver-main .timer{font-size:clamp(48px,12vw,76px);line-height:1.2;text-align:center;letter-spacing:1px;color:var(--ink);margin:2px 0 18px}
+.driver-stats{margin:0;gap:8px}
+.driver-stats .stat{background:#20332a;border:0;border-radius:18px;padding:14px 6px;color:#f3f2e9}
+.driver-stats .stat b{font-size:clamp(16px,4.6vw,23px);white-space:nowrap}
+.driver-stats .stat span{font-size:11px;color:#b9c4ba}
+.driver-alert{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px;border-radius:15px;background:var(--gold);color:#18241d}
+.driver-alert span{font-weight:700}
+.driver-alert .ib{background:#18241d;color:#fff;border:0;white-space:nowrap}
+.gps-status,.tracking-status{font-size:13px;color:var(--muted);margin-top:12px}
+.driver-map-card{position:relative;margin-top:12px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+#dmap{height:36vh;min-height:250px;border-radius:18px}
+.map-actions{position:absolute;z-index:450;top:18px;left:18px;display:grid;gap:7px}
+.map-actions .ib{width:40px;height:40px;padding:0;background:var(--card);box-shadow:0 3px 12px #0002;font-size:20px}
+.driver-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.driver-actions .btn{min-height:52px}
+.driver-tip{padding:10px 4px;text-align:center}
+.driver-off{padding-top:18px}
+.driver-off h2{margin:8px 0}
+.driver-off .big{margin:16px auto}
+.report-main{max-width:900px;margin:0 auto;padding:12px 14px 92px}
+.report-heading{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+.report-heading h2{margin:0}
+.report-map{height:42vh;min-height:270px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#eceee6}
+.report-empty{display:grid;place-items:center;color:var(--muted);padding:24px;text-align:center}
+.report-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.report-stats .stat{padding:13px 6px;min-width:0}
+.report-stats .stat b{font-size:clamp(15px,3.8vw,22px);overflow-wrap:anywhere}
+.report-stats .stat span{font-size:11px}
+.report-timeline{margin:12px 0}
+.report-timeline h3{margin:0 0 10px}
+.timeline-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.timeline-row:last-child{border-bottom:0}
+.timeline-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
+.timeline-dot.start{background:var(--green)}
+.timeline-dot.stop{background:#b86b60}
+.timeline-dot.move{background:var(--gold)}
+.report-bottom{position:fixed;z-index:500;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffefaee;border-top:1px solid var(--line)}
+.report-bottom .btn{max-width:870px;display:block;margin:auto;background:#14231c;color:#fff}
+.mini-stats{margin:12px 0;gap:6px}
+.mini-stats .stat{padding:9px 4px}
+.mini-stats .stat b{font-size:16px}
+.mini-stats .stat span{font-size:10px}
+.call-link{text-decoration:none;display:inline-flex;align-items:center}
+.map-controls{justify-content:flex-end}
+[data-role=driver] .hdr{background:#14231c;border-bottom:1px solid #2b3a31;color:#f3f2e9}
+[data-role=driver] .hdr .ib,[data-role=driver] .hdr .profile-button{color:#f3f2e9}
+[data-role=driver] .logo{color:#14231c}
+[data-role=admin] #map{height:48vh;min-height:320px;border-radius:22px}
+[data-role=admin] .hero{border:0;background:#14231c;color:#fffefa;border-radius:22px;padding:20px}
+[data-role=admin] .hero .muted{color:#c6cfc6}
+[data-role=admin] .stats .stat{border-radius:18px;background:var(--card)}
+@media(max-width:420px){
+  .hdr{padding:10px 11px}
+  .brand{gap:7px;font-size:14px}
+  .profile-button{max-width:88px}
+  .profile-button span{display:none}
+  .driver-main{padding-inline:10px}
+  .driver-panel{padding:14px 12px}
+  .shift-hours{font-size:10px}
+  .report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-role=admin] #map{height:43vh;min-height:280px}
+}

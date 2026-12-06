@@ -24,13 +24,17 @@ const I = {
     endAdmin: 'إنهاء وردية السائق', reset: 'تغيير كلمة المرور', disable: 'تعطيل الحساب', enable: 'تفعيل الحساب', fit: 'عرض الكل',
     newPw: 'كلمة المرور الجديدة', saved: 'تم الحفظ', none: 'لا يوجد سائقون بعد، أضف أول سائق', taken: 'اسم المستخدم مستخدم', battery: 'البطارية',
     seen: 'آخر تحديث', ago: 'منذ', sec: 'ث', min: 'د', call: 'اتصال', noTrail: 'لا يوجد مسار', photo: 'الصورة', changePhoto: 'تغيير الصورة',
-    shifts: 'آخر الورديات', byDriver: 'السائق', byAdmin: 'المالك', byAuto: 'تلقائي', open: 'مفتوحة',
+    shifts: 'آخر الورديات', byDriver: 'السائق', byAdmin: 'المالك', byAuto: 'تلقائي', open: 'مفتوحة', s_stopped: 'متوقف',
     tip: 'للحفاظ على التتبع: اسمح للتطبيق بالعمل في الخلفية وأوقف توفير البطارية له.',
     hoursTitle: 'ساعات الدوام', from: 'من الساعة', to: 'إلى الساعة', hoursNote: 'يستطيع السائق بدء الدوام داخل هذه الفترة فقط، وينتهي دوامه تلقائياً بعدها. إذا اخترت نفس الساعتين يصبح الدوام مفتوحاً 24 ساعة.',
     alertBtn: 'تنبيه السائق', alertTitle: 'إرسال تنبيه', customMsg: 'رسالة مخصصة', send: 'إرسال', sent: 'تم إرسال التنبيه', ack: 'تم الاستلام ✓', notAck: 'لم يُستلم بعد',
     msg1: 'تأخرت، أين أنت؟', msg2: 'الرجاء الإسراع بالتوصيل', msg3: 'الرجاء العودة إلى المطعم', follow: 'تتبع مباشر', unfollow: 'إيقاف التتبع',
     kmToday: 'كم اليوم', km: 'كم', speed: 'كم/س', supervisors: 'المشرفون', addSup: 'إضافة مشرف', alertFromMgr: 'تنبيه من الإدارة', ok: 'حسناً',
-    alertsLog: 'آخر التنبيهات', noLoc: 'لا يوجد موقع لهذا السائق الآن', myRoute: 'مسارك اليوم', supNone: 'لا يوجد مشرفون' },
+    alertsLog: 'آخر التنبيهات', noLoc: 'لا يوجد موقع لهذا السائق الآن', myRoute: 'مسارك اليوم', supNone: 'لا يوجد مشرفون',
+    movement: 'وقت الحركة', stopping: 'وقت التوقف', averageSpeed: 'متوسط السرعة', stopCount: 'عدد التوقفات',
+    dailyReport: 'تقرير المسار اليومي', center: 'موقعي الآن', gpsGood: 'إشارة GPS جيدة', gpsWaiting: 'بانتظار إشارة GPS',
+    shiftStarted: 'بدء الدوام',     movementPeriod: 'فترة حركة', stopPeriod: 'فترة توقف', currentLocation: 'عرض موقع السائق على الخريطة', firstGpsPoint: 'أول نقطة GPS مسجلة',
+    noSamples: 'لا توجد نقاط GPS مسجلة اليوم', account: 'الحساب', totalDistance: 'المسافة المقطوعة اليوم',     acknowledge: 'حسناً', loading: 'جارٍ التحميل...' },
   en: { sub: 'Delivery Fleet Management', welcome: 'Welcome back', login: 'Sign in', username: 'Username', password: 'Password',
     bad: 'Wrong username or password', err: 'Something went wrong', logout: 'Logout', start: 'Start shift', end: 'End shift',
     confirmEnd: 'End your shift?', hours: 'Shift hours', outside: 'Cannot start a shift outside working hours', onShift: 'You are on shift',
@@ -42,13 +46,17 @@ const I = {
     endAdmin: 'End driver shift', reset: 'Change password', disable: 'Disable account', enable: 'Enable account', fit: 'Fit all',
     newPw: 'New password', saved: 'Saved', none: 'No drivers yet, add your first one', taken: 'Username already taken', battery: 'Battery',
     seen: 'Last seen', ago: '', sec: 's ago', min: 'm ago', call: 'Call', noTrail: 'No trail', photo: 'Photo', changePhoto: 'Change photo',
-    shifts: 'Recent shifts', byDriver: 'Driver', byAdmin: 'Admin', byAuto: 'Auto', open: 'Open',
+    shifts: 'Recent shifts', byDriver: 'Driver', byAdmin: 'Admin', byAuto: 'Auto', open: 'Open', s_stopped: 'Stopped',
     tip: 'To keep tracking alive: allow the app to run in background and disable battery saving for it.',
     hoursTitle: 'Working hours', from: 'From', to: 'To', hoursNote: 'Drivers can start a shift only within this period and shifts end automatically after it. Same hour for both means open 24h.',
     alertBtn: 'Alert driver', alertTitle: 'Send alert', customMsg: 'Custom message', send: 'Send', sent: 'Alert sent', ack: 'Received ✓', notAck: 'Not received yet',
     msg1: 'You are late, where are you?', msg2: 'Please speed up the delivery', msg3: 'Please come back to the restaurant', follow: 'Follow live', unfollow: 'Stop following',
     kmToday: 'km today', km: 'km', speed: 'km/h', supervisors: 'Supervisors', addSup: 'Add supervisor', alertFromMgr: 'Alert from management', ok: 'OK',
-    alertsLog: 'Recent alerts', noLoc: 'No location for this driver right now', myRoute: 'Your route today', supNone: 'No supervisors' },
+    alertsLog: 'Recent alerts', noLoc: 'No location for this driver right now', myRoute: 'Your route today', supNone: 'No supervisors',
+    movement: 'Moving time', stopping: 'Stopped time', averageSpeed: 'Average speed', stopCount: 'Stops',
+    dailyReport: 'Daily route report', center: 'Current location', gpsGood: 'GPS signal is good', gpsWaiting: 'Waiting for GPS signal',
+    shiftStarted: 'Shift started',     movementPeriod: 'Movement', stopPeriod: 'Stop', currentLocation: 'View driver on map', firstGpsPoint: 'First recorded GPS point',
+    noSamples: 'No GPS points recorded today', account: 'Account', totalDistance: 'Distance today', acknowledge: 'OK', loading: 'Loading...' },
 };
 let lang = localStorage.getItem('lang') || 'ar';
 const t = (k) => I[lang][k] || k;
@@ -61,6 +69,34 @@ const p2 = (n) => String(n).padStart(2, '0');
 const avatar = (d, cls = '') => `<div class="av ${cls}" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : esc((d.name || '?')[0])}</div>`;
 const fmtT = (ts) => new Date(ts).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
 const km1 = (n) => (n || 0).toFixed(1);
+const durationLabel = (seconds) => {
+  const mins = Math.max(0, Math.round(seconds / 60));
+  return lang === 'ar' ? `${Math.floor(mins / 60)} س ${mins % 60} د` : `${Math.floor(mins / 60)}h ${mins % 60}m`;
+};
+function summarizeRoute(points) {
+  const periods = [];
+  let movingSeconds = 0, stoppedSeconds = 0;
+  for (let i = 1; i < points.length; i++) {
+    const previous = points[i - 1], current = points[i];
+    const seconds = (current.ts - previous.ts) / 1000;
+    if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 300) continue;
+    const distance = hav(previous, current);
+    const moving = distance >= 0.01 && distance / (seconds / 3600) <= 150;
+    const kind = moving ? 'move' : 'stop';
+    const last = periods[periods.length - 1];
+    if (last?.kind === kind) {
+      last.end = current.ts;
+      last.seconds += seconds;
+      last.endLocation = current;
+    } else {
+      periods.push({ kind, start: previous.ts, end: current.ts, seconds, startLocation: previous, endLocation: current });
+    }
+    if (moving) movingSeconds += seconds;
+    else stoppedSeconds += seconds;
+  }
+  const stops = periods.filter((period) => period.kind === 'stop' && period.seconds >= 60).length;
+  return { periods, movingSeconds, stoppedSeconds, stops };
+}
 function hav(a, b) {
   const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
@@ -94,7 +130,7 @@ function glide(m, to, ms = 900) { // smooth marker movement
   m._raf = requestAnimationFrame(step);
 }
 const riderIcon = (d, color) => L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23],
-  html: `<div class="mk" style="border-color:${color}"><div class="mkimg" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : '🛵'}</div></div>` });
+  html: `<div class="mk" style="border-color:${color}"><div class="mkimg" style="${d.photo ? `background-image:url(${d.photo})` : ''}">${d.photo ? '' : esc((d.name || '?')[0])}</div></div>` });
 
 /* ---------- API ---------- */
 let token = localStorage.getItem('token');
@@ -114,12 +150,34 @@ function logout(force) {
   token = null; user = null; if (force) location.reload(); else boot();
 }
 function header(extra = '') {
+  const loggedIn = !!user;
+  const count = user?.role === 'driver' ? (me?.alerts?.length || 0) : (drivers?.filter((d) => ['gps', 'bat', 'late', 'idle'].includes(status(d))).length || 0);
   return `<div class="hdr"><div class="brand"><div class="logo">D</div><div>DELITRACK</div></div>
-  <div class="row">${extra}<button class="ib" id="bTheme">◐</button><button class="ib" id="bLang">${lang === 'ar' ? 'EN' : 'ع'}</button></div></div>`;
+  <div class="row">${loggedIn ? `<button class="ib bell" id="bNotify" aria-label="${t('alerts')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${count ? `<i>${count}</i>` : ''}</button>
+  <button class="profile-button" id="bAccount">${avatar(user)}<span>${esc(user.name || user.username)}</span></button>` : ''}
+  ${extra}<button class="ib" id="bTheme">◐</button><button class="ib" id="bLang">${lang === 'ar' ? 'EN' : 'ع'}</button></div></div>`;
 }
 function bindHeader(rerender) {
   $('#bLang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); applyLang(); rerender(); };
-  $('#bTheme').onclick = () => { localStorage.setItem('theme', localStorage.getItem('theme') === 'dark' ? 'light' : 'dark'); applyTheme(); };
+  $('#bTheme').onclick = () => {
+    localStorage.setItem('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    applyTheme();
+  };
+  if ($('#bNotify')) $('#bNotify').onclick = () => {
+    if (user?.role === 'driver') {
+      if (me?.alerts?.length) document.querySelector('.driver-alert')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else toast(t('noAlerts'));
+    } else {
+      setTab('home');
+      $('#alerts')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+  if ($('#bAccount')) $('#bAccount').onclick = () => {
+    sheet(`<b>${esc(user.name || user.username)}</b><div class="muted">@${esc(user.username)} · ${esc(user.role)}</div>
+      <button class="btn sm out" id="accountLogout">${t('logout')}</button><button class="ib" id="accountClose">${t('cancel')}</button>`);
+    $('#accountLogout').onclick = () => { closeSheet(); logout(); };
+    $('#accountClose').onclick = closeSheet;
+  };
 }
 
 /* ---------- LOGIN ---------- */
@@ -145,6 +203,7 @@ function showLogin() {
 /* ======================= DRIVER ======================= */
 let me = null, tracking = false, watcherId = null, lastFix = null, lastFixAt = 0, hb = null, gpsBlocked = false, tick = null;
 let dSocket = null, dMapEl = null, dMap = null, dMarker = null, dLine = null, routeLoaded = false, kmToday = 0, lastPt = null;
+let routeSummary = { periods: [], movingSeconds: 0, stoppedSeconds: 0, stops: 0 }, routeLoadedAt = 0;
 const shownAlerts = new Set();
 
 /* alerts from the supervisor */
@@ -156,10 +215,17 @@ function showAlert(a) {
   shownAlerts.add(a.id);
   try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 800]); } catch {}
   notify(t('alertFromMgr'), a.message, a.id);
-  const box = document.createElement('div'); box.className = 'block';
-  box.innerHTML = `<div style="font-size:52px">🔔</div><h2>${t('alertFromMgr')}</h2><div style="font-size:20px">${esc(a.message)}</div><button class="btn">${t('ok')}</button>`;
-  box.querySelector('button').onclick = () => { api(`/api/alerts/${a.id}/ack`, { method: 'POST' }).catch(() => {}); box.remove(); };
-  document.body.appendChild(box);
+  if (me) {
+    me.alerts = [a, ...(me.alerts || []).filter((item) => item.id !== a.id)];
+    paintDriver();
+  }
+}
+async function acknowledgeAlert(id) {
+  try {
+    await api(`/api/alerts/${id}/ack`, { method: 'POST' });
+    if (me) me.alerts = (me.alerts || []).filter((alert) => alert.id !== id);
+    paintDriver();
+  } catch { toast(t('err')); }
 }
 
 /* driver's own map */
@@ -172,21 +238,29 @@ function ensureDriverMap() {
 }
 function resetDriverRoute() {
   routeLoaded = false; kmToday = 0; lastPt = null;
+  routeLoadedAt = 0; routeSummary = { periods: [], movingSeconds: 0, stoppedSeconds: 0, stops: 0 };
   if (dLine) dLine.setLatLngs([]);
   if (dMarker && dMap) { dMap.removeLayer(dMarker); dMarker = null; }
 }
-async function loadRoute() {
-  if (routeLoaded) return; routeLoaded = true;
+async function loadRoute(force = false) {
+  if (routeLoaded && !force) return; routeLoaded = true;
   try {
     const r = await api('/api/me/trail');
     ensureDriverMap(); dLine.setLatLngs(r.points.map((p) => [p.lat, p.lng])); kmToday = r.km;
+    routeSummary = summarizeRoute(r.points); routeLoadedAt = Date.now();
     lastPt = r.points.length ? r.points[r.points.length - 1] : null; updKm();
   } catch { routeLoaded = false; }
 }
-function updKm() { const e = $('#km'); if (e) e.textContent = km1(kmToday); }
+function updKm() {
+  const distance = $('#km'), movement = $('#movement'), speed = $('#speed');
+  if (distance) distance.textContent = routeLoaded ? km1(kmToday) : '—';
+  if (movement) movement.textContent = routeLoaded ? durationLabel(routeSummary.movingSeconds) : '—';
+  if (speed) speed.textContent = lastFix && Date.now() - lastFixAt < 300000 ? Math.round(lastFix.speed * 3.6) : '—';
+}
 function driverMove(p) {
   if (!me || !me.shift) return;
   ensureDriverMap();
+  lastFix = p;
   const ll = [p.lat, p.lng];
   if (lastPt) { const d = hav(lastPt, p); if (d >= 0.01 && d < 5) { kmToday += d; dLine.addLatLng(ll); lastPt = { lat: p.lat, lng: p.lng }; } }
   else { lastPt = { lat: p.lat, lng: p.lng }; dLine.addLatLng(ll); }
@@ -235,6 +309,7 @@ async function sendLoc() {
   try {
     const r = await api('/api/location', { method: 'POST', body: { ...lastFix, battery, gps_ok: Date.now() - lastFixAt < 300000 } });
     (r.alerts || []).forEach(showAlert);
+    if (Date.now() - routeLoadedAt > 60000) loadRoute(true);
     const q = getQ();
     if (q.length) { try { await api('/api/location/batch', { method: 'POST', body: { points: q } }); setQ([]); } catch {} }
   } catch (e) {
@@ -247,32 +322,51 @@ async function loadDriver() {
   (me.alerts || []).forEach(showAlert);
   if (me.shift && !tracking) startTracking();
   if (!me.shift && tracking) await stopTracking();
-  if (me.shift) loadRoute();
+  loadRoute();
   paintDriver();
 }
 function paintDriver() {
   if (!me) return;
+  document.documentElement.dataset.role = 'driver';
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
   const on = !!me.shift;
-  const noSignal = on && lastFix === null && tracking && Date.now() - (me.shift.started_at || 0) > 60000;
+  const noSignal = on && tracking && (!lastFix || Date.now() - lastFixAt > 300000) && Date.now() - (me.shift.started_at || 0) > 60000;
   app.innerHTML = header(on ? '' : `<button class="ib" id="bOut">${t('logout')}</button>`) + `
-  <main><div class="card center">
-    ${on ? '' : avatar(me.user, 'lg')}<div class="muted" style="margin-top:6px">${esc(me.user.name)}</div>
-    <h2 style="margin:6px 0"><span class="dot" style="background:${on ? 'var(--green)' : 'var(--gray)'}"></span>${on ? t('onShift') : t('offShift')}</h2>
-    <div class="muted">${t('hours')}: ${p2(me.window.start)}:00 – ${p2(me.window.end)}:00</div>
-    ${on ? `<div class="timer" id="el">--:--:--</div>
-      <div style="margin:4px 0">🛵 <b id="km">${km1(kmToday)}</b> ${t('kmToday')}</div>
-      <div class="muted">${noSignal ? '⚠ ' + t('noGps') : '📍 ' + t('tracking')}</div>
-      <div style="margin:14px 0 4px"><button class="btn out" id="bEnd">${t('end')}</button></div>
-      <div class="muted" style="margin-top:8px;font-size:12px">${t('tip')}</div>`
-    : `<button class="big" id="bStart" ${me.window.open ? '' : 'disabled'}>${t('start')}</button>
-       ${me.window.open ? '' : `<div class="muted">${t('outside')}</div>`}`}
-  </div>${on ? '<div class="card" style="padding:8px"><div id="dmapHost"></div></div>' : ''}</main>
+  <main class="driver-main"><div class="driver-panel">
+    <div class="driver-profile">${avatar(me.user)}<div class="grow"><b>${esc(me.user.name)}</b>
+      <div class="muted"><span class="dot" style="background:${on ? 'var(--green)' : 'var(--gray)'}"></span>${on ? t('onShift') : t('offShift')}</div></div>
+      <span class="shift-hours">${p2(me.window.start)}:00 – ${p2(me.window.end)}:00</span></div>
+    ${on ? `<div class="shift-clock">${t('hours')}</div><div class="timer" id="el">--:--:--</div>
+      <div class="stats driver-stats">
+        <div class="stat"><b id="speed">${lastFix && Date.now() - lastFixAt < 300000 ? Math.round(lastFix.speed * 3.6) : '—'}</b><span>${t('speed')}</span></div>
+        <div class="stat"><b id="movement">${routeLoaded ? durationLabel(routeSummary.movingSeconds) : '—'}</b><span>${t('movement')}</span></div>
+        <div class="stat"><b id="km">${routeLoaded ? km1(kmToday) : '—'}</b><span>${t('kmToday')}</span></div>
+      </div>
+      ${me.alerts?.length ? `<div class="driver-alert"><span>🔔 ${esc(me.alerts[0].message)}</span><button class="ib" id="bAck">${t('acknowledge')}</button></div>` : ''}
+      <div class="gps-status"><span class="dot" style="background:${noSignal || gpsBlocked ? 'var(--red)' : 'var(--green)'}"></span>
+        ${gpsBlocked || noSignal ? t('noGps') : lastFix && Date.now() - lastFixAt < 300000 ? t('gpsGood') : t('gpsWaiting')}</div>
+      <div class="tracking-status">📍 ${tracking ? t('tracking') : t('gpsWaiting')}</div>`
+    : `<div class="center driver-off">${avatar(me.user, 'lg')}<h2>${t('offShift')}</h2>
+      <button class="big" id="bStart" ${me.window.open ? '' : 'disabled'}>${t('start')}</button>
+      ${me.window.open ? '' : `<div class="muted">${t('outside')}</div>`}
+      <button class="ib" id="bReport">${t('dailyReport')}</button></div>`}
+    </div>
+    ${on ? `<div class="driver-map-card"><div id="dmapHost"></div>
+      <div class="map-actions"><button class="ib" id="bCenter" aria-label="${t('center')}">◎</button>
+        <button class="ib" id="bZoomIn">＋</button><button class="ib" id="bZoomOut">−</button></div></div>
+      <div class="driver-actions"><button class="btn" id="bReport">${t('dailyReport')}</button><button class="btn out" id="bEnd">${t('end')}</button></div>
+      <div class="muted driver-tip">${t('tip')}</div>` : ''}</main><div id="modal"></div>
   ${on && gpsBlocked ? `<div class="block"><div style="font-size:48px">📍</div><h2>${t('gpsTitle')}</h2><div>${t('gpsMsg')}</div>
      <button class="btn" id="bSet">${t('openSettings')}</button></div>` : ''}`;
   bindHeader(paintDriver);
   if ($('#bOut')) $('#bOut').onclick = () => logout();
   if ($('#bStart')) $('#bStart').onclick = startShift;
   if ($('#bEnd')) $('#bEnd').onclick = endShift;
+  if ($('#bAck')) $('#bAck').onclick = () => acknowledgeAlert(me.alerts[0].id);
+  if ($('#bReport')) $('#bReport').onclick = () => renderDailyReport({ id: me.user.id, own: true });
+  if ($('#bCenter')) $('#bCenter').onclick = () => { if (dMarker) dMap.flyTo(dMarker.getLatLng(), 16); else if (lastFix) dMap.flyTo([lastFix.lat, lastFix.lng], 16); };
+  if ($('#bZoomIn')) $('#bZoomIn').onclick = () => dMap.zoomIn();
+  if ($('#bZoomOut')) $('#bZoomOut').onclick = () => dMap.zoomOut();
   if ($('#bSet')) $('#bSet').onclick = () => (Capacitor.isNativePlatform() ? BackgroundGeolocation.openSettings() : location.reload());
   const host = $('#dmapHost');
   if (host) { ensureDriverMap(); host.appendChild(dMapEl); setTimeout(() => dMap.invalidateSize(), 60); }
@@ -295,15 +389,28 @@ function startDriver() { loadDriver(); setInterval(loadDriver, 60000); }
 
 /* ======================= MANAGER / SUPERVISOR ======================= */
 const isAdmin = () => user && user.role === 'admin';
-const COLOR = { online: '#3f8f5f', bat: '#d9a441', gps: '#c0504d', off: '#9aa39d', late: '#c0504d', idle: '#6b7fa8' };
-const SLABEL = { online: 's_online', bat: 's_bat', gps: 's_gps', off: 's_off', late: 's_late', idle: 's_idle' };
+const COLOR = { online: '#3f8f5f', stopped: '#c6a657', bat: '#d9a441', gps: '#c0504d', off: '#9aa39d', late: '#c0504d', idle: '#6b7fa8' };
+const SLABEL = { online: 's_online', stopped: 's_stopped', bat: 's_bat', gps: 's_gps', off: 's_off', late: 's_late', idle: 's_idle' };
 let map, layer, trailLayer, markers = {}, drivers = [], skew = 0, socket = null, followId = null, selId = null, fitted = false, timers = [];
+const routeMetrics = new Map();
+const routeMetricTimes = new Map();
+function refreshRouteMetrics(id) {
+  if (Date.now() - (routeMetricTimes.get(id) || 0) < 60000) return;
+  routeMetricTimes.set(id, Date.now());
+  api(`/api/drivers/${id}/trail`)
+    .then((route) => {
+      routeMetrics.set(id, { ...summarizeRoute(route.points), km: route.km });
+      if (selId === id) paintAdmin();
+    })
+    .catch(() => { routeMetricTimes.delete(id); if (selId === id) toast(t('err')); });
+}
 const status = (d) => {
   if (!d.on_shift) return d.late ? 'late' : 'off';
   const now = Date.now() + skew;
   if (!d.ts || !d.gps_ok || now - d.ts > 90000) return 'gps';
   if (d.battery != null && d.battery <= 20) return 'bat';
   if (d.moved_at && now - d.moved_at > 15 * 60000) return 'idle';
+  if (d.moved_at && now - d.moved_at > 2 * 60000) return 'stopped';
   return 'online';
 };
 function ago(ts) {
@@ -316,7 +423,10 @@ const HOURS = [...Array(24).keys()].map((h) => `<option value="${h}">${p2(h)}:00
 
 function startAdmin() {
   const adm = isAdmin();
-  app.innerHTML = header(`<button class="ib" id="bOut">${t('logout')}</button>`) + `
+  document.documentElement.dataset.role = 'admin';
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  routeMetrics.clear(); routeMetricTimes.clear();
+  app.innerHTML = header() + `
   <main>
     <section id="s-home">
       <div class="card hero" id="hero" style="margin-bottom:10px"></div>
@@ -324,7 +434,7 @@ function startAdmin() {
       <div class="card" id="alerts"></div>
       <div class="strip" id="strip"></div>
       <div id="map"></div>
-      <div class="row" style="margin:0 16px 8px"><button class="ib" id="bFit">${t('fit')}</button></div>
+      <div class="row map-controls" style="margin:0 16px 8px"><button class="ib" id="bFit">${t('fit')}</button><button class="ib" id="bCenter">${t('center')}</button></div>
       <div class="card" id="mini" hidden></div>
     </section>
     <section id="s-drivers" hidden>
@@ -343,7 +453,6 @@ function startAdmin() {
   </main>
   <nav><button id="nHome" class="on">${t('home')}</button><button id="nDrv">${t('drivers')}</button>${adm ? `<button id="nSet">${t('settings')}</button>` : ''}</nav><div id="modal"></div>`;
   bindHeader(() => { destroyAdmin(); startAdmin(); });
-  $('#bOut').onclick = () => { destroyAdmin(); logout(); };
   $('#nHome').onclick = () => setTab('home'); $('#nDrv').onclick = () => setTab('drivers');
   if (adm) {
     $('#nSet').onclick = () => { setTab('settings'); loadSups(); };
@@ -355,6 +464,11 @@ function startAdmin() {
     };
   }
   $('#bFit').onclick = () => { followId = null; selId = null; fitAll(true); paintAdmin(); };
+  $('#bCenter').onclick = () => {
+    const selected = drivers.find((driver) => driver.id === selId);
+    if (selected?.lat != null) map.flyTo([selected.lat, selected.lng], 16);
+    else fitAll(true);
+  };
 
   map = L.map('map').setView(BAGHDAD, 11);
   L.tileLayer(TILES, { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
@@ -388,6 +502,7 @@ async function refreshDrivers() {
 function focusDriver(id, follow = true) {
   const d = drivers.find((x) => x.id === id); if (!d) return;
   selId = id;
+  refreshRouteMetrics(id);
   if (d.lat == null || !d.on_shift) { paintAdmin(); toast(t('noLoc')); return; }
   setTab('home'); followId = follow ? id : null;
   Object.entries(markers).forEach(([k, m]) => (m._follow = followId === +k));
@@ -398,12 +513,19 @@ function paintAdmin() {
   if (!map) return;
   const act = drivers.filter((d) => d.active);
   const st = act.map((d) => ({ d, s: status(d) }));
-  const connected = st.filter((x) => ['online', 'bat', 'idle'].includes(x.s)).length;
+  const connected = st.filter((x) => ['online', 'stopped', 'bat', 'idle'].includes(x.s)).length;
   const onS = st.filter((x) => x.d.on_shift).length;
   const al = st.filter((x) => ['gps', 'bat', 'late', 'idle'].includes(x.s));
-  $('#hero').innerHTML = `<div class="muted">${t('connected')}</div><b>${connected}</b> <span class="muted">${t('of')} ${act.length}</span>
+  const totalDistance = act.reduce((total, driver) => total + (driver.km_today || 0), 0);
+  const notifyButton = $('#bNotify');
+  if (notifyButton) notifyButton.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${al.length ? `<i>${al.length}</i>` : ''}`;
+  $('#hero').innerHTML = `<div class="muted">${t('connected')}</div><b>${connected}</b> <span class="muted">${t('of')} ${act.length} · ${onS} ${t('onS')}</span>
     <div class="bar"><i style="width:${act.length ? (connected / act.length) * 100 : 0}%"></i></div>`;
-  $('#stats').innerHTML = [[onS, 'onS'], [act.length - onS, 'offS'], [al.length, 'alerts']].map(([n, k]) => `<div class="stat"><b>${n}</b><span>${t(k)}</span></div>`).join('');
+  $('#stats').innerHTML = [
+    [connected, t('connected')],
+    [al.length, t('alerts')],
+    [`${km1(totalDistance)} ${t('km')}`, t('totalDistance')],
+  ].map(([value, label]) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
   $('#alerts').innerHTML = `<b>${t('alerts')}</b>` + (al.length ? al.map(({ d, s }) =>
     `<div class="item" data-id="${d.id}"><span class="dot" style="background:${COLOR[s]}"></span><div class="grow">${esc(d.name)}</div><span class="muted">${t(SLABEL[s])}</span></div>`).join('')
     : `<div class="muted" style="margin-top:8px">${t('noAlerts')}</div>`);
@@ -426,16 +548,23 @@ function paintAdmin() {
   // mini card for selected driver
   const sd = drivers.find((x) => x.id === selId), mini = $('#mini');
   if (sd) {
+    refreshRouteMetrics(sd.id);
     const s = status(sd);
+    const activity = routeMetrics.get(sd.id);
     mini.hidden = false;
     mini.innerHTML = `<div class="row">${avatar(sd)}<div class="grow"><b>${esc(sd.name)}</b>
-      <div class="muted">${sd.on_shift ? ago(sd.ts) + ' · ' + Math.round((sd.speed || 0) * 3.6) + ' ' + t('speed') + (sd.battery != null ? ' · 🔋' + sd.battery + '%' : '') : t(SLABEL[s])}</div></div>
+      <div class="muted">${t('seen')}: ${ago(sd.ts)} · ${t(SLABEL[s])}${sd.battery != null ? ' · 🔋' + sd.battery + '%' : ''}</div></div>
       <span class="chip" style="background:${COLOR[s]}">${t(SLABEL[s])}</span></div>
-      <div style="margin:10px 0">🛵 <b>${km1(sd.km_today)}</b> ${t('kmToday')}</div>
+      <div class="stats mini-stats">
+        <div class="stat"><b>${sd.on_shift ? Math.round((sd.speed || 0) * 3.6) : '—'}</b><span>${t('speed')}</span></div>
+        <div class="stat"><b>${activity ? durationLabel(activity.movingSeconds) : '—'}</b><span>${t('movement')}</span></div>
+        <div class="stat"><b>${km1(sd.km_today)}</b><span>${t('kmToday')}</span></div>
+      </div>
       <div class="row" style="flex-wrap:wrap">
+        <button class="btn sm" style="flex:1" id="mFollow">${followId === sd.id ? t('unfollow') : t('follow')}</button>
         <button class="btn sm" style="flex:1" id="mAlert">🔔 ${t('alertBtn')}</button>
-        <button class="btn sm" style="flex:1" id="mTrail">${t('trail')}</button>
-        <button class="ib" id="mFollow">${followId === sd.id ? t('unfollow') : t('follow')}</button>
+        <button class="ib" id="mTrail">${t('trail')}</button>
+        ${sd.phone ? `<a class="ib call-link" href="tel:${esc(sd.phone)}">${t('call')}</a>` : ''}
         <button class="ib" id="mMore">⋯</button></div>`;
     $('#mAlert').onclick = () => alertSheet(sd.id);
     $('#mTrail').onclick = () => showTrail(sd.id);
@@ -457,16 +586,102 @@ function fitAll(force) {
   if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 16 });
   else if (force) map.setView(BAGHDAD, 11);
 }
+async function renderDailyReport({ id, own = false }) {
+  const load = () => own ? api('/api/me/trail') : api(`/api/drivers/${id}/trail`);
+  const backToReport = () => renderDailyReport({ id, own });
+  document.documentElement.dataset.role = own ? 'driver-report' : 'report';
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  app.innerHTML = header() + `<main class="report-main"><div class="card center">${t('loading') || '…'}</div></main><div id="modal"></div>`;
+  bindHeader(backToReport);
+  closeSheet();
+
+  let route;
+  let shifts = [];
+  try {
+    route = await load();
+    if (!own) shifts = await api(`/api/drivers/${id}/shifts`);
+  } catch {
+    toast(t('err'));
+    if (own) paintDriver();
+    else { destroyAdmin(); startAdmin(); }
+    return;
+  }
+  const points = route.points || [];
+  const metrics = summarizeRoute(points);
+  const span = points.length ? { start: points[0].ts, end: points[points.length - 1].ts } : {};
+  const shift = own ? me?.shift : shifts.find((item) =>
+    item.started_at <= (span.end || Date.now()) && (item.ended_at || Date.now()) >= (span.start || Date.now()));
+  const shiftStart = shift?.started_at;
+  const distance = points.length ? `${km1(route.km)} ${t('km')}` : '—';
+  const average = metrics.movingSeconds && points.length
+    ? `${km1(route.km / (metrics.movingSeconds / 3600))} ${t('speed')}` : '—';
+  const timeline = [
+    ...(shiftStart ? [{ kind: 'start', start: shiftStart, end: shiftStart, seconds: 0 }]
+      : span.start ? [{ kind: 'point', start: span.start, end: span.start, seconds: 0 }] : []),
+    ...metrics.periods,
+  ];
+
+  app.innerHTML = header() + `<main class="report-main">
+    <div class="report-heading"><button class="ib" id="bReportBack">‹</button><div><h2>${t('dailyReport')}</h2>
+      <div class="muted">${esc(own ? me.user.name : (drivers.find((d) => d.id === id)?.name || ''))}</div></div></div>
+    ${points.length ? `<div id="reportMap" class="report-map"></div>` : `<div class="report-map report-empty">${t('noSamples')}</div>`}
+    <div class="stats report-stats">
+      <div class="stat"><b>${distance}</b><span>${t('totalDistance')}</span></div>
+      <div class="stat"><b>${points.length ? durationLabel(metrics.movingSeconds) : '—'}</b><span>${t('movement')}</span></div>
+      <div class="stat"><b>${points.length ? durationLabel(metrics.stoppedSeconds) : '—'}</b><span>${t('stopping')}</span></div>
+      <div class="stat"><b>${average}</b><span>${t('averageSpeed')}</span></div>
+      <div class="stat"><b>${points.length ? metrics.stops : '—'}</b><span>${t('stopCount')}</span></div>
+      <div class="stat"><b>${shiftStart ? fmtT(shiftStart) : '—'}</b><span>${t('shiftStarted')}<br>${shift?.ended_at ? fmtT(shift.ended_at) : shift ? t('onShift') : '—'}</span></div>
+    </div>
+    <section class="card report-timeline"><h3>${t('trail')}</h3>
+      ${timeline.length ? timeline.map((period) => `<div class="timeline-row">
+        <i class="timeline-dot ${period.kind === 'start' ? 'start' : period.kind}"></i>
+        <div class="grow"><b>${period.kind === 'start' ? t('shiftStarted') : period.kind === 'point' ? t('firstGpsPoint') : period.kind === 'move' ? t('movementPeriod') : t('stopPeriod')}</b>
+          <div class="muted">${fmtT(period.start)}${period.end !== period.start ? ` – ${fmtT(period.end)}` : ''}</div></div>
+        ${period.seconds ? `<span class="muted">${durationLabel(period.seconds)}</span>` : ''}</div>`).join('')
+        : `<div class="muted">${t('noSamples')}</div>`}
+    </section>
+  </main><div class="report-bottom"><button class="btn" id="bReportBackMap">${t('currentLocation')}</button></div><div id="modal"></div>`;
+  bindHeader(backToReport);
+
+  let reportMap;
+  if (points.length) {
+    reportMap = L.map('reportMap', { zoomControl: true }).setView([points[0].lat, points[0].lng], 14);
+    L.tileLayer(TILES, { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(reportMap);
+      for (let i = 1; i < points.length; i++) {
+        const previous = points[i - 1], current = points[i], seconds = (current.ts - previous.ts) / 1000;
+        if (seconds <= 0 || seconds > 300) continue;
+        const moving = hav(previous, current) >= 0.01 && hav(previous, current) / (seconds / 3600) <= 150;
+        L.polyline([[previous.lat, previous.lng], [current.lat, current.lng]], moving
+          ? { color: '#c6a657', weight: 5, opacity: 0.95 }
+          : { color: '#b86b60', weight: 4, opacity: 0.75, dashArray: '5 7' }).addTo(reportMap);
+      }
+      metrics.periods.filter((period) => period.kind === 'stop' && period.seconds >= 60).forEach((period) => {
+        L.circleMarker([period.startLocation.lat, period.startLocation.lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#b86b60', fillOpacity: 1 }).addTo(reportMap);
+      });
+    const first = points[0], last = points[points.length - 1];
+    L.circleMarker([first.lat, first.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#3f8f5f', fillOpacity: 1 })
+      .addTo(reportMap).bindTooltip(t('shiftStarted'));
+    L.circleMarker([last.lat, last.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#c0504d', fillOpacity: 1 })
+      .addTo(reportMap).bindTooltip(t('currentLocation'));
+    if (points.length > 1) reportMap.fitBounds(L.latLngBounds(points.map((point) => [point.lat, point.lng])).pad(0.2));
+  }
+  const goBack = () => {
+    if (reportMap) reportMap.remove();
+    if (own) {
+      paintDriver();
+      setTimeout(() => { if (dMarker && dMap) dMap.flyTo(dMarker.getLatLng(), 16); }, 100);
+    } else {
+      destroyAdmin(); startAdmin();
+      setTimeout(async () => { await refreshDrivers(); focusDriver(id); }, 250);
+    }
+  };
+  $('#bReportBack').onclick = goBack;
+  $('#bReportBackMap').onclick = goBack;
+}
 async function showTrail(id) {
-  const r = await api(`/api/drivers/${id}/trail`);
-  if (!r.points.length) return toast(t('noTrail'));
-  closeSheet(); setTab('home'); trailLayer.clearLayers(); selId = id; followId = null;
-  const ll = r.points.map((p) => [p.lat, p.lng]);
-  const line = L.polyline(ll, { color: '#d9b872', weight: 5, opacity: 0.9 }).addTo(trailLayer);
-  L.circleMarker(ll[0], { radius: 7, color: '#fff', weight: 2, fillColor: '#3f8f5f', fillOpacity: 1 }).addTo(trailLayer).bindTooltip(fmtT(r.points[0].ts));
-  L.circleMarker(ll[ll.length - 1], { radius: 7, color: '#fff', weight: 2, fillColor: '#c0504d', fillOpacity: 1 }).addTo(trailLayer);
-  setTimeout(() => { map.invalidateSize(); map.fitBounds(line.getBounds().pad(0.2)); }, 80);
-  toast(`🛵 ${km1(r.km)} ${t('km')}`); paintAdmin();
+  closeSheet();
+  await renderDailyReport({ id });
 }
 function sheet(html) {
   $('#modal').innerHTML = `<div class="sheet" id="sh"><div>${html}</div></div>`;

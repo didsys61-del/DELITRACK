@@ -11,7 +11,7 @@
 
 ## 2) التطبيق (APK)
 - عنوان الخادم في `config.js` (مثبّت داخل التطبيق).
-- رقم الإصدار الحالي: `1.1.4` في `package.json`.
+- رقم الإصدار الحالي: `1.1.5` في `package.json` وAndroid.
 - لبناء APK: شغّل `npm ci` ثم `npm run build`، وأضف منصة Android مرة واحدة باستخدام `npx cap add android`.
 - بعد ذلك شغّل `npx cap sync android`، واضبط `KEYSTORE_PASSWORD` في بيئتك الآمنة، ثم `node patch-android.mjs` و`cd android && ./gradlew assembleRelease`.
 - ملف APK الموقّع ينتج في `android/app/build/outputs/apk/release/app-release.apk`. استخدم كلمة مرور ملف التوقيع من إعدادك الآمن ولا تضعها في المستودع.

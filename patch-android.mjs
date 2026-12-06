@@ -34,10 +34,15 @@ if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part) || part <
   throw new Error(`Expected a three-part numeric app version, received "${version}"`);
 }
 
-const versionCode = parts[0] * 10000 + parts[1] * 100 + parts[2];
-if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+"[^"]*"/.test(gradle)) {
+const codeMatch = gradle.match(/versionCode\s+(\d+)/);
+const nameMatch = gradle.match(/versionName\s+"([^"]*)"/);
+if (!codeMatch || !nameMatch) {
   throw new Error(`Could not find Android version fields in ${gradlePath}`);
 }
+const currentCode = Number(codeMatch[1]);
+const versionCode = nameMatch[1] === version
+  ? currentCode
+  : Math.max(parts[0] * 10000 + parts[1] * 100 + parts[2], currentCode + 1);
 gradle = gradle
   .replace(/versionCode\s+\d+/, `versionCode ${versionCode}`)
   .replace(/versionName\s+"[^"]*"/, `versionName "${version}"`);
