@@ -33,7 +33,13 @@ const I = {
     alertsLog: 'آخر التنبيهات', noLoc: 'لا يوجد موقع لهذا السائق الآن', myRoute: 'مسارك اليوم', supNone: 'لا يوجد مشرفون',
     movement: 'وقت الحركة', stopping: 'وقت التوقف', averageSpeed: 'متوسط السرعة', stopCount: 'عدد التوقفات',
     dailyReport: 'تقرير المسار اليومي', center: 'موقعي الآن', gpsGood: 'إشارة GPS جيدة', gpsWaiting: 'بانتظار إشارة GPS',
-    shiftStarted: 'بدء الدوام',     movementPeriod: 'فترة حركة', stopPeriod: 'فترة توقف', currentLocation: 'عرض موقع السائق على الخريطة', firstGpsPoint: 'أول نقطة GPS مسجلة',
+    shiftStarted: 'بدء الدوام', movementPeriod: 'فترة حركة', stopPeriod: 'فترة توقف', currentLocation: 'عرض موقع السائق على الخريطة', firstGpsPoint: 'أول نقطة GPS مسجلة',
+    messages: 'الرسائل', chatTitle: 'المحادثات', chooseChat: 'اختر محادثة', noContacts: 'لا توجد جهات اتصال متاحة', record: 'تسجيل صوتي',
+    typeMessage: 'اكتب رسالة', loadEarlier: 'تحميل رسائل أقدم', uploading: 'جارٍ رفع الملف...', uploadFailed: 'فشل الرفع؛ بقي سجل الرسالة محفوظاً',
+    mediaUnavailable: 'تعذر تحميل الملف؛ بقي سجل الرسالة محفوظاً', loadMedia: 'تحميل الملف', attachMedia: 'إرفاق صورة/فيديو', recording: 'جارٍ التسجيل',
+    stopRecord: 'إيقاف وإرسال', cancelRecord: 'إلغاء التسجيل', voiceUnsupported: 'تسجيل الصوت غير مدعوم على هذا الجهاز',
+    micDenied: 'تعذر الوصول إلى الميكروفون', sentStatus: 'مرسلة', deliveredStatus: 'تم التسليم', readStatus: 'تمت القراءة',
+    storedStatus: 'تم الحفظ على الخادم', disabledContact: 'الحساب غير مفعل', chatError: 'تعذر تحميل المحادثة', back: 'رجوع',
     noSamples: 'لا توجد نقاط GPS مسجلة اليوم', account: 'الحساب', totalDistance: 'المسافة المقطوعة اليوم',     acknowledge: 'حسناً', loading: 'جارٍ التحميل...' },
   en: { sub: 'Delivery Fleet Management', welcome: 'Welcome back', login: 'Sign in', username: 'Username', password: 'Password',
     bad: 'Wrong username or password', err: 'Something went wrong', logout: 'Logout', start: 'Start shift', end: 'End shift',
@@ -55,7 +61,13 @@ const I = {
     alertsLog: 'Recent alerts', noLoc: 'No location for this driver right now', myRoute: 'Your route today', supNone: 'No supervisors',
     movement: 'Moving time', stopping: 'Stopped time', averageSpeed: 'Average speed', stopCount: 'Stops',
     dailyReport: 'Daily route report', center: 'Current location', gpsGood: 'GPS signal is good', gpsWaiting: 'Waiting for GPS signal',
-    shiftStarted: 'Shift started',     movementPeriod: 'Movement', stopPeriod: 'Stop', currentLocation: 'View driver on map', firstGpsPoint: 'First recorded GPS point',
+    shiftStarted: 'Shift started', movementPeriod: 'Movement', stopPeriod: 'Stop', currentLocation: 'View driver on map', firstGpsPoint: 'First recorded GPS point',
+    messages: 'Messages', chatTitle: 'Conversations', chooseChat: 'Choose a conversation', noContacts: 'No available contacts', record: 'Record voice',
+    typeMessage: 'Write a message', loadEarlier: 'Load older messages', uploading: 'Uploading...', uploadFailed: 'Upload failed; message record retained',
+    mediaUnavailable: 'Could not load media; message record retained', loadMedia: 'Load media', attachMedia: 'Attach photo/video', recording: 'Recording',
+    stopRecord: 'Stop and send', cancelRecord: 'Cancel recording', voiceUnsupported: 'Audio recording is not supported on this device',
+    micDenied: 'Could not access the microphone', sentStatus: 'Sent', deliveredStatus: 'Delivered', readStatus: 'Read',
+    storedStatus: 'Stored on server', disabledContact: 'Account disabled', chatError: 'Could not load conversation', back: 'Back',
     noSamples: 'No GPS points recorded today', account: 'Account', totalDistance: 'Distance today', acknowledge: 'OK', loading: 'Loading...' },
 };
 let lang = localStorage.getItem('lang') || 'ar';
@@ -79,6 +91,7 @@ const ICON_PATHS = {
   route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h5.5a3.5 3.5 0 0 0 0-7H9.5a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2Z"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>',
 };
 const icon = (name, size = 20) => `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
 const fmtT = (ts) => new Date(ts).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -160,6 +173,7 @@ async function api(path, { method = 'GET', body } = {}) {
   return d;
 }
 function logout(force) {
+  if (chatSocket) disposeChat();
   localStorage.removeItem('token'); localStorage.removeItem('user');
   token = null; user = null; if (force) location.reload(); else boot();
 }
@@ -167,12 +181,13 @@ function header(extra = '') {
   const loggedIn = !!user;
   const count = user?.role === 'driver' ? (me?.alerts?.length || 0) : (drivers?.filter((d) => ['gps', 'bat', 'late', 'idle'].includes(status(d))).length || 0);
   return `<div class="hdr"><div class="brand"><div class="logo">D</div><div>DELITRACK</div></div>
-  <div class="row">${loggedIn ? `<button class="ib bell" id="bNotify" aria-label="${t('alerts')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${count ? `<i>${count}</i>` : ''}</button>
+  <div class="row">${loggedIn ? `<button class="ib" id="bChat" aria-label="${t('messages')}" title="${t('messages')}">${icon('chat')}</button><button class="ib bell" id="bNotify" aria-label="${t('alerts')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${count ? `<i>${count}</i>` : ''}</button>
   <button class="profile-button" id="bAccount">${avatar(user)}<span>${esc(user.name || user.username)}</span></button>` : ''}
   ${extra}<button class="ib" id="bTheme">◐</button><button class="ib" id="bLang">${lang === 'ar' ? 'EN' : 'ع'}</button></div></div>`;
 }
 function bindHeader(rerender) {
   $('#bLang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); applyLang(); rerender(); };
+  if ($('#bChat')) $('#bChat').onclick = openChat;
   $('#bTheme').onclick = () => {
     localStorage.setItem('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     applyTheme();
@@ -192,6 +207,327 @@ function bindHeader(rerender) {
     $('#accountLogout').onclick = () => { closeSheet(); logout(); };
     $('#accountClose').onclick = closeSheet;
   };
+}
+
+let chatReturnTo = null, chatSocket = null, chatPeerId = null, chatContacts = [], chatMessages = [];
+let chatHasMore = false, chatRecorder = null, chatRecordChunks = [], chatRecordStream = null;
+let chatRecordStarted = 0, chatCancelRecording = false, chatRecordTimer = null;
+const chatMediaUrls = new Map(), chatMediaErrors = new Map();
+function releaseChatMedia() {
+  chatMediaUrls.forEach((url) => URL.revokeObjectURL(url));
+  chatMediaUrls.clear();
+  chatMediaErrors.clear();
+}
+function disposeChat() {
+  if (chatRecordTimer) clearInterval(chatRecordTimer);
+  chatRecordTimer = null;
+  if (chatRecorder && chatRecorder.state !== 'inactive') {
+    chatCancelRecording = true;
+    chatRecorder.stop();
+  }
+  chatRecordStream?.getTracks().forEach((track) => track.stop());
+  chatRecordStream = null;
+  if (chatSocket) chatSocket.close();
+  chatSocket = null;
+  releaseChatMedia();
+}
+function leaveChat() {
+  disposeChat();
+  chatPeerId = null;
+  const returnTo = chatReturnTo;
+  chatReturnTo = null;
+  if (returnTo) returnTo();
+}
+function openChat() {
+  if (chatSocket) disposeChat();
+  if (user.role === 'driver') chatReturnTo = paintDriver;
+  else { destroyAdmin(); chatReturnTo = startAdmin; }
+  chatPeerId = null;
+  chatSocket = io(API_URL, { auth: { token }, transports: ['websocket', 'polling'] });
+  chatSocket.on('chat:message', async (message) => {
+    if (message.recipient_id === user.id) {
+      try { await api(`/api/chat/messages/${message.id}/delivered`, { method: 'POST' }); } catch { toast(t('err')); }
+    }
+    if (chatPeerId === message.sender_id || chatPeerId === message.recipient_id) {
+      await loadChatMessages();
+    } else {
+      refreshChatContacts();
+    }
+  });
+  chatSocket.on('chat:status', (status) => {
+    const message = chatMessages.find((item) => item.id === status.id);
+    if (!message) {
+      if (chatPeerId === status.sender_id || chatPeerId === status.recipient_id) loadChatMessages();
+      return;
+    }
+    Object.assign(message, status);
+    renderChatMessages();
+  });
+  showChat();
+}
+async function showChat(requestedPeerId = chatPeerId) {
+  document.documentElement.dataset.role = user.role === 'driver' ? 'driver' : 'admin';
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || (user.role === 'driver' ? 'dark' : 'light');
+  app.innerHTML = header() + `<main class="chat-page">
+    <div class="chat-heading"><h2>${t('chatTitle')}</h2><button class="ib" id="chatBack">${t('back')}</button></div>
+    <div class="chat-layout"><aside class="card chat-contacts" id="chatContacts">${t('loading')}</aside>
+      <section class="card chat-pane" id="chatPane"><div class="chat-empty">${t('chooseChat')}</div></section></div>
+  </main><div id="modal"></div>`;
+  bindHeader(showChat);
+  $('#chatBack').onclick = leaveChat;
+  await refreshChatContacts(requestedPeerId);
+}
+async function refreshChatContacts(requestedPeerId = chatPeerId) {
+  try {
+    const result = await api('/api/chat/contacts');
+    chatContacts = result.contacts || [];
+    const selected = chatContacts.find((contact) => contact.id === +requestedPeerId) || chatContacts[0];
+    $('#chatContacts').innerHTML = chatContacts.length ? chatContacts.map((contact) => `
+      <button class="chat-contact${selected?.id === contact.id ? ' active' : ''}" data-chat-peer="${contact.id}">
+        ${avatar(contact)}<span class="grow"><b>${esc(contact.name)}</b><small>${esc(contact.role)}${contact.last_message ? ` · ${esc(contact.last_message.kind === 'text' ? contact.last_message.body : contact.last_message.kind)}` : ''}</small></span>
+        ${contact.unread ? `<i class="chat-unread">${contact.unread}</i>` : ''}
+      </button>`).join('') : `<div class="muted">${t('noContacts')}</div>`;
+    document.querySelectorAll('[data-chat-peer]').forEach((button) => {
+      button.onclick = () => showChat(+button.dataset.chatPeer);
+    });
+    if (!selected) {
+      chatPeerId = null;
+      $('#chatPane').innerHTML = `<div class="chat-empty">${t('noContacts')}</div>`;
+      return;
+    }
+    const switched = chatPeerId !== selected.id;
+    if (switched) {
+      releaseChatMedia();
+      chatMessages = [];
+      chatHasMore = false;
+    }
+    chatPeerId = selected.id;
+    renderChatPane(selected);
+    if (switched || !chatMessages.length) await loadChatMessages();
+    else renderChatMessages();
+  } catch {
+    $('#chatContacts').textContent = t('chatError');
+    $('#chatPane').innerHTML = `<div class="chat-empty">${t('chatError')}</div>`;
+  }
+}
+function renderChatPane(contact) {
+  const disabled = !contact.active;
+  $('#chatPane').innerHTML = `<div class="chat-peer">${avatar(contact)}<div class="grow"><b>${esc(contact.name)}</b>
+    <div class="muted">${esc(contact.role)}${disabled ? ` · ${t('disabledContact')}` : ''}</div></div></div>
+    <div class="chat-log" id="chatLog">${t('loading')}</div>
+    <form class="chat-composer" id="chatForm">
+      <textarea id="chatText" rows="1" maxlength="5000" placeholder="${t('typeMessage')}" ${disabled ? 'disabled' : ''}></textarea>
+      <div class="chat-tools" id="chatTools"></div>
+    </form><div class="chat-connection" id="chatConnection"></div>`;
+  $('#chatForm').onsubmit = sendChatText;
+  renderChatTools(disabled);
+}
+function renderChatTools(disabled) {
+  const tools = $('#chatTools');
+  if (!tools) return;
+  if (chatRecorder && chatRecorder.state === 'recording') {
+    tools.innerHTML = `<span class="recording-label">${t('recording')} <b id="recordDuration">0:00</b></span>
+      <button class="ib" type="button" id="cancelRecording">${t('cancelRecord')}</button>
+      <button class="btn sm" type="button" id="stopRecording">${t('stopRecord')}</button>`;
+    $('#cancelRecording').onclick = () => stopVoiceRecording(true);
+    $('#stopRecording').onclick = () => stopVoiceRecording(false);
+    chatRecordTimer = setInterval(updateRecordingClock, 250);
+    updateRecordingClock();
+    return;
+  }
+  tools.innerHTML = `<label class="ib chat-file">${t('attachMedia')}<input id="chatFile" type="file" accept="image/*,video/*" hidden ${disabled ? 'disabled' : ''}></label>
+    <button class="ib" type="button" id="recordVoice" ${disabled ? 'disabled' : ''}>${t('record')}</button>
+    <button class="btn sm" type="submit" id="sendChat" ${disabled ? 'disabled' : ''}>${t('send')}</button>`;
+  $('#chatFile').onchange = () => {
+    const file = $('#chatFile').files?.[0];
+    if (file) sendChatFile(file);
+  };
+  $('#recordVoice').onclick = startVoiceRecording;
+}
+async function loadChatMessages(before = null) {
+  if (!chatPeerId) return;
+  const peerId = chatPeerId;
+  const query = before ? `?before=${before}` : '';
+  try {
+    const result = await api(`/api/chat/${peerId}/messages${query}`);
+    if (chatPeerId !== peerId) return;
+    const incoming = result.messages || [];
+    chatMessages = before ? [...incoming, ...chatMessages] : incoming;
+    chatHasMore = !!result.hasMore;
+    renderChatMessages();
+  } catch {
+    const log = $('#chatLog');
+    if (log) log.textContent = t('chatError');
+  }
+}
+function messageStatus(message) {
+  if (message.upload_status === 'pending') return t('uploading');
+  if (message.upload_status === 'failed') return t('uploadFailed');
+  if (message.sender_id !== user.id) return t('storedStatus');
+  if (message.read_at) return t('readStatus');
+  if (message.delivered_at) return t('deliveredStatus');
+  return t('sentStatus');
+}
+function audioTime(seconds) {
+  const value = Math.max(0, Math.floor(Number(seconds) || 0));
+  return `${Math.floor(value / 60)}:${p2(value % 60)}`;
+}
+function renderChatMessages(preserveScroll = false) {
+  const log = $('#chatLog');
+  if (!log) return;
+  const previousHeight = log.scrollHeight;
+  const previousTop = log.scrollTop;
+  log.innerHTML = `${chatHasMore ? `<button class="ib chat-older" id="loadOlder">${t('loadEarlier')}</button>` : ''}
+    ${chatMessages.map((message) => {
+      const mine = message.sender_id === user.id;
+      const status = messageStatus(message);
+      const url = chatMediaUrls.get(message.id);
+      const failed = chatMediaErrors.has(message.id);
+      let content = message.kind === 'text' ? `<div class="chat-text">${esc(message.body)}</div>` : '';
+      if (message.kind === 'voice') {
+        content = url
+          ? `<audio controls preload="metadata" data-chat-audio="${message.id}" src="${url}"></audio><div class="chat-progress"><progress data-audio-progress="${message.id}" max="1" value="0"></progress><span data-audio-time="${message.id}">${audioTime(message.media_duration)}</span></div>`
+          : `<button class="ib" data-load-media="${message.id}">${t('loadMedia')} · ${audioTime(message.media_duration)}</button><div class="chat-media-error" id="mediaError${message.id}">${failed ? t('mediaUnavailable') : ''}</div>`;
+      } else if (message.kind === 'image' || message.kind === 'video') {
+        content = url
+          ? (message.kind === 'image' ? `<img class="chat-image" src="${url}" alt="">` : `<video class="chat-video" controls preload="metadata" src="${url}"></video>`)
+          : `<button class="ib" data-load-media="${message.id}">${t('loadMedia')}</button><div class="chat-media-error" id="mediaError${message.id}">${failed ? t('mediaUnavailable') : ''}</div>`;
+      }
+      return `<article class="chat-message${mine ? ' mine' : ''}">
+        <div>${content}</div><div class="chat-meta">${fmtT(message.created_at)}${mine ? ` · ${esc(status)}` : ''}</div></article>`;
+    }).join('')}`;
+  if ($('#loadOlder')) $('#loadOlder').onclick = () => {
+    const oldest = chatMessages[0]?.id;
+    if (oldest) loadChatMessages(oldest).then(() => { log.scrollTop = log.scrollHeight - previousHeight + previousTop; });
+  };
+  document.querySelectorAll('[data-load-media]').forEach((button) => {
+    button.onclick = () => loadChatMedia(+button.dataset.loadMedia);
+  });
+  document.querySelectorAll('audio[data-chat-audio]').forEach((audio) => {
+    audio.ontimeupdate = () => {
+      const id = audio.dataset.chatAudio;
+      const progress = document.querySelector(`[data-audio-progress="${id}"]`);
+      const time = document.querySelector(`[data-audio-time="${id}"]`);
+      if (progress) progress.value = audio.duration ? audio.currentTime / audio.duration : 0;
+      if (time) time.textContent = `${audioTime(audio.currentTime)} / ${audioTime(audio.duration || 0)}`;
+    };
+  });
+  if (preserveScroll) log.scrollTop = log.scrollHeight - previousHeight + previousTop;
+  else log.scrollTop = log.scrollHeight;
+}
+async function loadChatMedia(id) {
+  const message = chatMessages.find((item) => item.id === id);
+  const status = $(`#mediaError${id}`);
+  if (!message || !status) return;
+  status.textContent = t('loading');
+  try {
+    const response = await fetch(`${API_URL}/api/chat/messages/${id}/media`, {
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    if (!response.ok) throw new Error('media_unavailable');
+    chatMediaUrls.set(id, URL.createObjectURL(await response.blob()));
+    renderChatMessages(true);
+  } catch {
+    chatMediaErrors.set(id, true);
+    status.textContent = t('mediaUnavailable');
+  }
+}
+async function sendChatText(event) {
+  event.preventDefault();
+  const input = $('#chatText');
+  const text = input.value.trim();
+  if (!text || !chatPeerId) return;
+  $('#sendChat').disabled = true;
+  try {
+    const result = await api(`/api/chat/${chatPeerId}/messages`, { method: 'POST', body: { text } });
+    chatMessages.push(result.message);
+    input.value = '';
+    renderChatMessages();
+    refreshChatContacts(chatPeerId);
+  } catch { toast(t('err')); } finally {
+    if ($('#sendChat')) $('#sendChat').disabled = false;
+  }
+}
+async function uploadChatMedia(blob, kind, duration) {
+  const peerId = chatPeerId;
+  const status = $('#chatConnection');
+  if (!peerId) return;
+  if (status) status.textContent = t('uploading');
+  try {
+    const response = await fetch(`${API_URL}/api/chat/${peerId}/attachments`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/octet-stream',
+        'X-Chat-Kind': kind,
+        'X-Media-Mime': blob.type || 'application/octet-stream',
+        ...(duration ? { 'X-Media-Duration': String(duration) } : {}),
+      },
+      body: blob,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (result.message && chatPeerId === peerId) {
+      chatMessages.push(result.message);
+      renderChatMessages();
+    }
+    if (!response.ok) throw Object.assign(new Error(result.error || 'error'), { code: result.error });
+    if (status) status.textContent = '';
+    refreshChatContacts(peerId);
+  } catch (error) {
+    if ($('#chatConnection')) $('#chatConnection').textContent =
+      error.code === 'attachment_too_large' ? t('uploadFailed') : t('err');
+  }
+}
+async function sendChatFile(file) {
+  const kind = file.type.startsWith('image/') ? 'image' : file.type.startsWith('video/') ? 'video' : '';
+  if (!kind) { toast(t('err')); return; }
+  await uploadChatMedia(file, kind, null);
+}
+async function startVoiceRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    toast(t('voiceUnsupported'));
+    return;
+  }
+  try {
+    chatRecordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const options = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4']
+      .find((type) => MediaRecorder.isTypeSupported?.(type));
+    chatRecorder = options ? new MediaRecorder(chatRecordStream, { mimeType: options }) : new MediaRecorder(chatRecordStream);
+    chatRecordChunks = [];
+    chatCancelRecording = false;
+    chatRecordStarted = Date.now();
+    chatRecorder.ondataavailable = (event) => { if (event.data.size) chatRecordChunks.push(event.data); };
+    chatRecorder.onstop = async () => {
+      if (chatRecordTimer) clearInterval(chatRecordTimer);
+      chatRecordTimer = null;
+      chatRecordStream?.getTracks().forEach((track) => track.stop());
+      chatRecordStream = null;
+      const recorder = chatRecorder;
+      chatRecorder = null;
+      const cancelled = chatCancelRecording;
+      chatCancelRecording = false;
+      const duration = Math.max(0.1, (Date.now() - chatRecordStarted) / 1000);
+      const blob = new Blob(chatRecordChunks, { type: recorder.mimeType || 'audio/webm' });
+      chatRecordChunks = [];
+      if ($('#chatTools')) renderChatTools(false);
+      if (!cancelled) await uploadChatMedia(blob, 'voice', duration);
+    };
+    chatRecorder.start();
+    renderChatTools(false);
+  } catch {
+    chatRecordStream?.getTracks().forEach((track) => track.stop());
+    chatRecordStream = null;
+    toast(t('micDenied'));
+  }
+}
+function stopVoiceRecording(cancelled) {
+  if (!chatRecorder || chatRecorder.state === 'inactive') return;
+  chatCancelRecording = cancelled;
+  chatRecorder.stop();
+}
+function updateRecordingClock() {
+  const el = $('#recordDuration');
+  if (el) el.textContent = audioTime((Date.now() - chatRecordStarted) / 1000);
 }
 
 /* ---------- LOGIN ---------- */
