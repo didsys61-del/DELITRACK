@@ -10,13 +10,14 @@
 3. أمر التشغيل: `npm start`
 
 ## 2) التطبيق (APK)
-- عنوان الخادم في `app/src/config.js` (مثبّت داخل التطبيق).
-- من GitHub: Actions ← Build DELITRACK APK ← Run workflow، ثم نزّل `DELITRACK-apk`.
-- لرفع إصدار جديد: غيّر `version` في `app/package.json` (مثلاً 1.0.1).
-- يدوياً: `cd app && npm i && npm run build && npx cap add android && node scripts/patch-android.mjs && npx cap sync android`
+- عنوان الخادم في `config.js` (مثبّت داخل التطبيق).
+- رقم الإصدار الحالي: `1.3.1` في `package.json`.
+- لبناء APK: شغّل `npm ci` ثم `npm run build`، وأضف منصة Android مرة واحدة باستخدام `npx cap add android`.
+- بعد ذلك شغّل `npx cap sync android`، واضبط `KEYSTORE_PASSWORD` في بيئتك الآمنة، ثم `node patch-android.mjs` و`cd android && ./gradlew assembleRelease`.
+- ملف APK الموقّع ينتج في `android/app/build/outputs/apk/release/app-release.apk`. استخدم كلمة مرور ملف التوقيع من إعدادك الآمن ولا تضعها في المستودع.
 
 ## ملاحظات مهمة
-- ملف التوقيع `app/keystore/delitrack.jks` ثابت (كلمة السر `delitrack123`): يجب أن يبقى نفسه دائماً حتى تتثبّت التحديثات فوق النسخة القديمة. لا تجعل المستودع عاماً.
+- ملف التوقيع `delitrack.jks` ثابت: يجب أن يبقى نفسه دائماً حتى تتثبّت التحديثات فوق النسخة القديمة. لا تجعل المستودع عاماً.
 - كل سائق يُضاف مع صورة (اختياري) من لوحة المالك، ويمكن تغييرها لاحقاً.
 - إذا انقطع الإنترنت يخزّن التطبيق النقاط ويرسلها عند عودته.
 - بعض الهواتف (شاومي وغيرها) توقف التطبيقات في الخلفية: فعّل «التشغيل التلقائي» وأوقف توفير البطارية للتطبيق.
